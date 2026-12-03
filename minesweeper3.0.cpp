@@ -14,6 +14,7 @@ class essential{
         bool visible[hight][length];
         bool dead=false;
         bool safe=false;
+        bool again=false;
 };
 
 class input{
@@ -272,7 +273,6 @@ void uncover0(int vert, int hori, char brd[hight][length], bool vis[hight][lengt
                     }
                 }
             }
-
         }
     }while(changed!=previous);
 }
@@ -364,27 +364,55 @@ void v_only(bool vis[hight][length]){
     }
 }
 
+void retry(bool& ret, bool& sf, bool& bl){
+    char chr;
+    bool first=true;;
+    cout << "Do you vant to play it again?[Y/N]";
+    sf=false;
+    bl=false;
+
+    do{
+        lazy(first);
+        cin >> chr;
+        first=false;
+    }while(chr!='Y' && chr!='N');
+
+    if(chr=='Y'){
+        ret=true;
+    }
+    else if(chr=='N'){
+        cout << "Thank you for playing my game.\n";
+        ret=false;
+    }
+}
+
 int main(){
     essential e;
     input i;
 
-    initializatiion(e.board, e.flag, e.visible);
-    num_mines(e.mines_num);
-    placeing_the_mines(e.board, e.mines_num);
-    counting_the_mines(e.board);
-    while(true){
-        vout(e.board, e.flag, e.visible);
-        getting_input(i.horizontal, i.vertical, i.action);
-        execute_input(i.vertical, i.horizontal, i.action, e.board, e.flag, e.visible, e.dead);
-        safe(e.board, e.flag, e.mines_num, e.safe);
+    do{
+        initializatiion(e.board, e.flag, e.visible);
+        num_mines(e.mines_num);
+        placeing_the_mines(e.board, e.mines_num);
+        counting_the_mines(e.board);
+        while(true){
+            vout(e.board, e.flag, e.visible);
+            getting_input(i.horizontal, i.vertical, i.action);
+            execute_input(i.vertical, i.horizontal, i.action, e.board, e.flag, e.visible, e.dead);
+            safe(e.board, e.flag, e.mines_num, e.safe);
 
-        if(e.dead==true){
-            lose(e.board);
-            return 0;
+            if(e.dead==true){
+                lose(e.board);
+                retry(e.again, e.safe, e.dead);
+                break;
+            }
+            else if(e.safe==true){
+                win(e.board);
+                retry(e.again, e.safe, e.dead);
+                break;
+            }
         }
-        else if(e.safe==true){
-            win(e.board);
-            return 0;
-        }
-    }
+    }while(e.again);
+return 0;
 }
+
