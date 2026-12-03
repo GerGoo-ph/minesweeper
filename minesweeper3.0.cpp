@@ -4,8 +4,6 @@
 #include <vector>
 using namespace std;
 
-
-
 class essential{
     public:
         int hight=(7+2);
@@ -112,6 +110,9 @@ void out(vector<vector<char>>& brd, int le, int hi){
     for(int i=0;i<(hi-1);i++){
         for(int j=0;j<(le-1);j++){
             if(i==0 && j==0){
+                if((hi-2)>9){
+                    cout << " ";
+                }
                 cout << "  ";
             }
             else if(i==0){
@@ -120,6 +121,9 @@ void out(vector<vector<char>>& brd, int le, int hi){
                 chr-=j;
             }
             else if( j==0){
+                if(hi-2>9 && i<10){
+                    cout << " ";
+                }
                 cout << i << " ";
             }
             else{
@@ -139,6 +143,9 @@ void vout(vector<vector<char>>& brd,vector<vector<char>>& flg, vector<vector<boo
     for(int i=0;i<(hi-1);i++){
         for(int j=0;j<(le-1);j++){
             if(i==0 && j==0){
+                if((hi-2)>9){
+                    cout << " ";
+                }
                 cout << "  ";
             }
             else if(i==0){
@@ -147,6 +154,9 @@ void vout(vector<vector<char>>& brd,vector<vector<char>>& flg, vector<vector<boo
                 chr-=j;
             }
             else if( j==0){
+                if((hi-2)>9 && i<10){
+                    cout << " ";
+                }
                 cout << i << " ";
             }
             else{
@@ -438,3 +448,4 @@ int main(){
     }while(e.again);
 return 0;
 }
+
