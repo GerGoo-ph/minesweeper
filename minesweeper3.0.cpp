@@ -1,7 +1,9 @@
+//1=>true
 #include <iostream>
 #include <ctime>
 #include <cstdlib>
 #include <vector>
+#include <string>
 using namespace std;
 
 class essential{
@@ -107,18 +109,49 @@ void initializatiion(vector<vector<char>>& brd, vector<vector<char>>& flg, vecto
 
 void out(vector<vector<char>>& brd, int le, int hi){
     char chr=64;
+    int whole=0;
+    int rest=0;
     for(int i=0;i<(hi-1);i++){
         for(int j=0;j<(le-1);j++){
             if(i==0 && j==0){
                 if((hi-2)>9){
-                    cout << " ";
+                    cout << "  ";
+                }
+                if((le-2)>26){
+                    whole=((le-2)/26);
+                    rest=((le-2)%26);
+                    for(int n=0;n<26;n++){
+                        cout << "  ";
+                    }
+                    for(int k=0;k<whole-1;k++){
+                        for(int l=0;l<26;l++){
+                            chr+=k;
+                            cout << chr << " ";
+                            chr-=k;
+                        }
+                    }
+                    for(int m=0;m<rest;m++){
+                        chr+=whole;
+                        cout << chr<< " ";
+                        chr-=whole;
+                    }
+                    cout << "\n";
                 }
                 cout << "  ";
+                if((hi-2)>9){
+                    cout << "  ";
+                }
             }
             else if(i==0){
-                chr+=j;
+                chr+=(j%26);
+                if(j%26==0){
+                    chr=90;
+                }
                 cout << chr << " ";
-                chr-=j;
+                chr-=(j%26);
+                if(j%26==0){
+                    chr=64;
+                }
             }
             else if( j==0){
                 if(hi-2>9 && i<10){
@@ -132,26 +165,56 @@ void out(vector<vector<char>>& brd, int le, int hi){
                 reset_color();
             }
         }
-        cout << endl;
+        cout << "\n";
     }
 }
 
 void vout(vector<vector<char>>& brd,vector<vector<char>>& flg, vector<vector<bool>>& vis, int le, int hi){
     colors c;
-
     char chr=64;
+    int whole=0;
+    int rest=0;
     for(int i=0;i<(hi-1);i++){
         for(int j=0;j<(le-1);j++){
             if(i==0 && j==0){
+                cout << "  ";
                 if((hi-2)>9){
                     cout << " ";
                 }
-                cout << "  ";
+                if((le-2)>26){
+                    whole=((le-2)/26);
+                    rest=((le-2)%26);
+                    for(int n=0;n<26;n++){
+                        cout << "  ";
+                    }
+                    for(int k=0;k<whole-1;k++){
+                        for(int l=0;l<26;l++){
+                            chr+=k;
+                            cout << chr << " ";
+                            chr-=k;
+                        }
+                    }
+                    for(int m=0;m<rest;m++){
+                        chr+=whole;
+                        cout << chr<< " ";
+                        chr-=whole;
+                    }
+                    cout << "\n";
+                    if((hi-2)>9){
+                        cout << "   ";
+                    }
+                }
             }
             else if(i==0){
-                chr+=j;
+                chr+=(j%26);
+                if(j%26==0){
+                    chr=90;
+                }
                 cout << chr << " ";
-                chr-=j;
+                chr-=(j%26);
+                if(j%26==0){
+                    chr=64;
+                }
             }
             else if( j==0){
                 if((hi-2)>9 && i<10){
@@ -243,16 +306,68 @@ void counting_the_mines(vector<vector<char>>& brd, int le, int hi){
 }
 
 void vertical(int& ver, int le){
-    bool first=true;
-    char chr, out=64+(le-2);
-    do{
-        lazy(first);
-        cout << "A-" << out << ": ";
-        first=false;
-        cin >> chr;
-    }while(chr<65 || chr>out);
+    int whole=0;
+    int rest=0;
+    whole=((le-2)/26);
+    rest=((le-2)%26);
+    bool re=false;
+    bool fir=true, frst=true;
+    string str;
+    char out=64+(le-2), first='A', second='A';
+    if(out>26){
 
-    ver=chr-64;
+    }
+    do{
+        re=false;
+        lazy(fir);
+        if(frst==false){
+            if((le-2)>26){
+                out=whole+64;
+                cout << "  " << out << "\n";
+                out=64+rest;
+            }
+            cout << "A-" << out << ": ";
+            fir=false;
+        }
+        frst=false;
+        getline(cin,str);
+        if(str.length()>=2){
+            first=str[0];
+            second=str[1];
+        }
+        if(str.length()==1){
+            first=str[0];
+        }
+
+        if(str.length()>2 || str.length()<1){
+            // cout << "nulla";
+            re=true;
+        }
+        else if(str.length()==1 && (first>(64+le-2) || (first<65))){
+            // cout << "egy";
+            re=true;
+        }
+        else if(str.length()==2){
+            if(!(first>64 && first<=(64+whole))){
+                // cout << "ketto";
+                re=true;
+            }
+            else if(first==(64+whole) && (second<65 || second>(64+rest))){
+                // cout << "harom";
+                re=true;
+            }
+            else{
+                re=false;
+            }
+        }
+    }while(re);
+
+    if(str.length()==1){
+        ver=first-64;
+    }
+    else{
+        ver=((first-64)*26)+(second-64);
+    }
 }
 
 void horizontal(int& hor, int hi){
