@@ -115,10 +115,10 @@ void out(vector<vector<char>>& brd, int le, int hi){
         for(int j=0;j<(le-1);j++){
             if(i==0 && j==0){
                 if((hi-2)>9){
-                    cout << "  ";
+                    cout << " ";
                 }
                 if((le-2)>26){
-                    cout << " ";
+                    cout << "  ";
                     whole=((le-2)/26);
                     rest=((le-2)%26);
                     for(int n=0;n<26;n++){
@@ -136,12 +136,9 @@ void out(vector<vector<char>>& brd, int le, int hi){
                         cout << chr<< " ";
                         chr-=whole;
                     }
-                    cout << "\n";
+                    cout << "\n ";
                 }
                 cout << "  ";
-                if((hi-2)>9){
-                    cout << " ";
-                }
             }
             else if(i==0){
                 chr+=(j%26);
@@ -154,7 +151,7 @@ void out(vector<vector<char>>& brd, int le, int hi){
                     chr=64;
                 }
             }
-            else if( j==0){
+            else if(j==0){
                 if(hi-2>9 && i<10){
                     cout << " ";
                 }
@@ -188,7 +185,7 @@ void vout(vector<vector<char>>& brd,vector<vector<char>>& flg, vector<vector<boo
                     for(int n=0;n<26;n++){
                         cout << "  ";
                     }
-                    for(int k=0;k<whole-1;k++){
+                    for(int k=1;k<whole;k++){
                         for(int l=0;l<26;l++){
                             chr+=k;
                             cout << chr << " ";
