@@ -118,6 +118,7 @@ void out(vector<vector<char>>& brd, int le, int hi){
                     cout << "  ";
                 }
                 if((le-2)>26){
+                    cout << " ";
                     whole=((le-2)/26);
                     rest=((le-2)%26);
                     for(int n=0;n<26;n++){
@@ -139,7 +140,7 @@ void out(vector<vector<char>>& brd, int le, int hi){
                 }
                 cout << "  ";
                 if((hi-2)>9){
-                    cout << "  ";
+                    cout << " ";
                 }
             }
             else if(i==0){
