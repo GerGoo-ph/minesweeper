@@ -176,7 +176,7 @@ void vout(vector<vector<char>>& brd,vector<vector<char>>& flg, vector<vector<boo
         for(int j=0;j<(le-1);j++){
             if(i==0 && j==0){
                 cout << "  ";
-                if((hi-2)>9){
+                for(int n=1;n<to_string(hi).length();n++){
                     cout << " ";
                 }
                 if((le-2)>26){
@@ -199,7 +199,13 @@ void vout(vector<vector<char>>& brd,vector<vector<char>>& flg, vector<vector<boo
                     }
                     cout << "\n";
                     if((hi-2)>9){
-                        cout << "   ";
+                        cout << "  ";
+                        for(int n=1;n<to_string(hi).length();n++){
+                            cout << " ";
+                        }
+                    }
+                    else{
+                        cout << "  ";
                     }
                 }
             }
@@ -215,9 +221,9 @@ void vout(vector<vector<char>>& brd,vector<vector<char>>& flg, vector<vector<boo
                 }
             }
             else if( j==0){
-                if((hi-2)>9 && i<10){
-                    cout << " ";
-                }
+                    for(int k=0;k<to_string(hi).length()-to_string(i).length();k++){
+                        cout << "#";
+                    }
                 cout << i << " ";
             }
             else{
