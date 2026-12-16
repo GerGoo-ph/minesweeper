@@ -114,7 +114,6 @@ void out(vector<vector<char>>& brd, int le, int hi){
     for(int i=0;i<(hi-1);i++){
         for(int j=0;j<(le-1);j++){
             if(i==0 && j==0){
-                cout << "  ";
                  for(int n=1;n<to_string(hi).length();n++){
                     cout << " ";
                 }
