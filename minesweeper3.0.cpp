@@ -7,25 +7,25 @@
 using namespace std;
 
 class essential{
-    public:
-        int hight=(7+2);
-        int length=(7+2);
-        int mines_num=3;
-        int wnum=0;
-        int lnum=0;
-        vector<vector<char>> board = vector<vector<char>>(hight, vector<char>(length));
-        vector<vector<char>> flag = vector<vector<char>>(hight, vector<char>(length));
-        vector<vector<bool>> visible = vector<vector<bool>>(hight, vector<bool>(length));
-        bool dead=false;
-        bool safe=false;
-        bool again=false;
+public:
+    int hight=(7+2);
+    int length=(7+2);
+    int mines_num=3;
+    int wnum=0;
+    int lnum=0;
+    vector<vector<char>> board = vector<vector<char>>(hight, vector<char>(length));
+    vector<vector<char>> flag = vector<vector<char>>(hight, vector<char>(length));
+    vector<vector<bool>> visible = vector<vector<bool>>(hight, vector<bool>(length));
+    bool dead=false;
+    bool safe=false;
+    bool again=false;
 };
 
 class input{
-    public:
-        int vertical;
-        int horizontal;
-        int action;
+public:
+    int vertical;
+    int horizontal;
+    int action;
 };
 
 class colors{
@@ -56,7 +56,7 @@ void set_color(int color){
     cout << "\033[" << color << "m";
 }
 void reset_color(){
-        cout << "\033[0m";
+    cout << "\033[0m";
 }
 
 void look(char chr){
@@ -114,17 +114,17 @@ void out(vector<vector<char>>& brd, int le, int hi){
     for(int i=0;i<(hi-1);i++){
         for(int j=0;j<(le-1);j++){
             if(i==0 && j==0){
-                 for(int n=1;n<to_string(hi).length();n++){
+                cout << "  ";
+                for(int n=1;n<to_string(hi).length();n++){
                     cout << " ";
                 }
                 if((le-2)>26){
-                    cout << "  ";
                     whole=((le-2)/26);
                     rest=((le-2)%26);
                     for(int n=0;n<26;n++){
                         cout << "  ";
                     }
-                    for(int k=0;k<whole-1;k++){
+                    for(int k=1;k<whole;k++){
                         for(int l=0;l<26;l++){
                             chr+=k;
                             cout << chr << " ";
@@ -136,9 +136,17 @@ void out(vector<vector<char>>& brd, int le, int hi){
                         cout << chr<< " ";
                         chr-=whole;
                     }
-                    cout << "\n ";
+                    cout << "\n";
+                    if((hi-2)>9){
+                        cout << "  ";
+                        for(int n=1;n<to_string(hi).length();n++){
+                            cout << " ";
+                        }
+                    }
+                    else{
+                        cout << "  ";
+                    }
                 }
-                cout << "  ";
             }
             else if(i==0){
                 chr+=(j%26);
@@ -152,9 +160,9 @@ void out(vector<vector<char>>& brd, int le, int hi){
                 }
             }
             else if( j==0){
-                    for(int k=0;k<to_string(hi).length()-to_string(i).length();k++){
-                        cout << "#";
-                    }
+                for(int k=0;k<to_string(hi).length()-to_string(i).length();k++){
+                    cout << " ";
+                }
                 cout << i << " ";
             }
             else{
@@ -221,9 +229,9 @@ void vout(vector<vector<char>>& brd,vector<vector<char>>& flg, vector<vector<boo
                 }
             }
             else if( j==0){
-                    for(int k=0;k<to_string(hi).length()-to_string(i).length();k++){
-                        cout << "#";
-                    }
+                for(int k=0;k<to_string(hi).length()-to_string(i).length();k++){
+                    cout << " ";
+                }
                 cout << i << " ";
             }
             else{
@@ -240,9 +248,9 @@ void vout(vector<vector<char>>& brd,vector<vector<char>>& flg, vector<vector<boo
                     }
                 }
                 else if(flg[i][j]!='0'){
-                        set_color(c.red);
-                        cout << 'P' << " ";
-                        reset_color();
+                    set_color(c.red);
+                    cout << 'P' << " ";
+                    reset_color();
                 }
                 else{
                     cout << "- ";
@@ -254,11 +262,11 @@ void vout(vector<vector<char>>& brd,vector<vector<char>>& flg, vector<vector<boo
 }
 
 void lazy(bool frst){
-        if(frst==false){
-            cout << "Something went wrong....\nTry again.\n";
-            cin.clear();
-            cin.ignore(10000, '\n');
-        }
+    if(frst==false){
+        cout << "Something went wrong....\nTry again.\n";
+        cin.clear();
+        cin.ignore(10000, '\n');
+    }
 
 }
 
@@ -436,20 +444,20 @@ void execute_input(int vert, int hori, int acti, vector<vector<char>>& brd, vect
             int around, flagged=0;
             around=(brd[vert][hori]-48);
 
-             for(int k=(vert-1);k<=(vert+1);k++){
-                 for(int l=(hori-1);l<=(hori+1);l++){
+            for(int k=(vert-1);k<=(vert+1);k++){
+                for(int l=(hori-1);l<=(hori+1);l++){
                     if(flg[k][l]=='P'){
                         flagged++;
                     }
-                 }
-             }
+                }
+            }
 
-             if(flagged==around){
-                 for(int m=(vert-1);m<=(vert+1);m++){
-                     for(int n=(hori-1);n<=(hori+1);n++){
-                         vis[m][n]=true;
-                         if(brd[m][n]=='0'){
-                             uncover0(vert,hori, brd, vis, le, hi);
+            if(flagged==around){
+                for(int m=(vert-1);m<=(vert+1);m++){
+                    for(int n=(hori-1);n<=(hori+1);n++){
+                        vis[m][n]=true;
+                        if(brd[m][n]=='0'){
+                            uncover0(vert,hori, brd, vis, le, hi);
                         }
                         if(brd[m][n]=='X' && flg[m][n]!='P'){
                             bl=true;
@@ -565,6 +573,5 @@ int main(){
         }
         cout << "Won: " << e.wnum << "\nLost: " << e.lnum << "\n";
     }while(e.again);
-return 0;
+    return 0;
 }
-
